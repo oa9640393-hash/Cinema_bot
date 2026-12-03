@@ -28,7 +28,7 @@ else:
 # اول تشغيل: احفظ بدون ارسال عشان ما يرسل كل الافلام
 if seen is None or isinstance(seen, list):
     seen = {}
-    first_run = False
+    first_run = True
 else:
     first_run = False
 
