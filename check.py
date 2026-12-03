@@ -1,56 +1,93 @@
-import requests, json, os, sys
+import requests, json, os, sys, time
 from urllib.parse import urljoin
 from bs4 import BeautifulSoup
 
-URL = "https://cfc.scenecinemas.com/home"
+HOME = "https://cfc.scenecinemas.com/home"
 TOKEN = os.environ["TOKEN"]
 CHAT_ID = os.environ["CHAT_ID"]
 FILE = "seen.json"
+HEADERS = {"User-Agent": "Mozilla/5.0"}
 
-html = requests.get(URL, timeout=20, headers={"User-Agent": "Mozilla/5.0"}).text
-soup = BeautifulSoup(html, "html.parser")
 
+def get(url):
+    r = requests.get(url, timeout=20, headers=HEADERS)
+    r.raise_for_status()
+    return r.text
+
+
+def send(text):
+    r = requests.post(
+        f"https://api.telegram.org/bot{TOKEN}/sendMessage",
+        data={"chat_id": CHAT_ID, "text": text},
+        timeout=20,
+    )
+    print("ارسال:", r.status_code, r.text[:100])
+
+
+# 1) اجمع الافلام
+soup = BeautifulSoup(get(HOME), "html.parser")
 movies = {}
 for a in soup.select('a[href*="/movie-details/"]'):
+    href = urljoin(HOME, a["href"])
     name = a.get("title") or a.get_text(strip=True)
-    if name:
-        movies[a["href"]] = name
+    if name and (href not in movies or a.get("title")):
+        movies[href] = name
 
 print("لقيت", len(movies), "فيلم")
-
-# اقرأ الأفلام المحفوظة سابقاً
-if os.path.exists(FILE):
-    with open(FILE, "r", encoding="utf-8") as f:
-        seen = json.load(f)
-else:
-    seen = None
-
-# اول تشغيل: احفظ بدون ارسال عشان ما يرسل كل الافلام
-if seen is None or isinstance(seen, list):
-    seen = {}
-    first_run = True
-else:
-    first_run = False
-
-new = {h: n for h, n in movies.items() if h not in seen}
-
 if not movies:
     print("ما لقيت افلام، يمكن تغيّر الموقع")
     sys.exit(0)
 
-for href, name in new.items():
-    if not first_run:
-        link = urljoin(URL, href)
-        text = f"🎬 فيلم جديد: {name}\n{link}"
-        r = requests.post(
-            f"https://api.telegram.org/bot{TOKEN}/sendMessage",
-            data={"chat_id": CHAT_ID, "text": text},
-            timeout=20,
-        )
-        print("ارسال:", name, r.status_code)
-    seen[href] = name
+# 2) الحالة المحفوظة
+try:
+    with open(FILE, "r", encoding="utf-8") as f:
+        state = json.load(f)
+except Exception:
+    state = {}
 
+old = state.get("movies", {}) if isinstance(state, dict) else {}
+first_run = not old
+new_state = {}
+
+# 3) افحص كل فيلم
+for href, name in movies.items():
+    try:
+        page = BeautifulSoup(get(href), "html.parser")
+    except Exception as e:
+        print("فشل", name, e)
+        if href in old:
+            new_state[href] = old[href]
+        continue
+
+    times = {}
+    for a in page.select('a[href*="/showtime-"]'):
+        times[a["href"]] = a.get_text(strip=True)
+    ids = set(times)
+
+    prev = old.get(href)
+
+    if first_run:
+        pass  # اول تشغيل: احفظ بدون ارسال
+    elif prev is None:
+        extra = f"\n{len(ids)} موعد" if ids else ""
+        send(f"🎬 فيلم جديد: {name}{extra}\n{href}")
+    elif "showtimes" not in prev:
+        pass  # حالة قديمة: احفظ بدون ارسال
+    else:
+        new_ids = ids - set(prev["showtimes"])
+        if new_ids:
+            shown = [times[i] for i in sorted(new_ids)][:10]
+            more = "" if len(new_ids) <= 10 else f" ... (+{len(new_ids) - 10})"
+            send(
+                f"🎟️ مواعيد جديدة: {name}\n"
+                f"{len(new_ids)} موعد: {', '.join(shown)}{more}\n{href}"
+            )
+
+    new_state[href] = {"name": name, "showtimes": sorted(ids)}
+    time.sleep(1)
+
+# 4) احفظ
 with open(FILE, "w", encoding="utf-8") as f:
-    json.dump(seen, f, ensure_ascii=False, indent=2)
+    json.dump({"movies": new_state}, f, ensure_ascii=False, indent=2)
 
-print("جديد:", len(new))
+print("خلص. اول تشغيل:", first_run)
