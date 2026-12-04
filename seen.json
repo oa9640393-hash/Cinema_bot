@@ -34,7 +34,8 @@
         "https://cfc.scenecinemas.com/showtime-6b0f5ff1807cb7bca01795a6",
         "https://cfc.scenecinemas.com/showtime-6b0f5ff1807cb7bca01795a7",
         "https://cfc.scenecinemas.com/showtime-6b11b7eac2588581a909b641",
-        "https://cfc.scenecinemas.com/showtime-6b11b802c2588581a909b683"
+        "https://cfc.scenecinemas.com/showtime-6b11b802c2588581a909b683",
+        "https://cfc.scenecinemas.com/showtime-6b12702fc2588581a90a00de"
       ]
     },
     "https://cfc.scenecinemas.com/movie-details/dune-part-three.html": {
@@ -137,12 +138,6 @@
         "https://cfc.scenecinemas.com/showtime-6b0f5d5d807cb7bca01793c7"
       ]
     },
-    "https://cfc.scenecinemas.com/movie-details/hexed.html": {
-      "name": "Hexed",
-      "showtimes": [
-        "https://cfc.scenecinemas.com/showtime-6b0f5bfb807cb7bca0179244"
-      ]
-    },
     "https://cfc.scenecinemas.com/movie-details/you-can-see-everything.html": {
       "name": "You Can See Everything",
       "showtimes": [
@@ -181,7 +176,8 @@
       "name": "I Play Rocky",
       "showtimes": [
         "https://cfc.scenecinemas.com/showtime-6b0f5b9d807cb7bca01791c4",
-        "https://cfc.scenecinemas.com/showtime-6b0f5b9d807cb7bca01791c8"
+        "https://cfc.scenecinemas.com/showtime-6b12706dc2588581a90a00e6",
+        "https://cfc.scenecinemas.com/showtime-6b12706dc2588581a90a00e7"
       ]
     },
     "https://cfc.scenecinemas.com/movie-details/ebenezer.html": {
