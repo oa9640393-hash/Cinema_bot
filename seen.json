@@ -2,9 +2,7 @@
   "movies": {
     "https://cfc.scenecinemas.com/movie-details/avengers-doomsday-infinity-vision-sx-4dx.html": {
       "name": "Avengers: Doomsday",
-      "showtimes": [
-        "https://cfc.scenecinemas.com/showtime-6af89d6b807cb7bca007db01"
-      ]
+      "showtimes": []
     },
     "https://cfc.scenecinemas.com/movie-details/dune-part-three.html": {
       "name": "Dune: Part Three",
