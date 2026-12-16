@@ -2,34 +2,11 @@
   "movies": {
     "https://cfc.scenecinemas.com/movie-details/avengers-doomsday-infinity-vision-sx-4dx.html": {
       "name": "Avengers: Doomsday",
-      "showtimes": [
-        "https://cfc.scenecinemas.com/showtime-6b2112546b389ff3870f4cb8",
-        "https://cfc.scenecinemas.com/showtime-6b2188686b389ff3870fb297",
-        "https://cfc.scenecinemas.com/showtime-6b225b446b389ff387102871",
-        "https://cfc.scenecinemas.com/showtime-6b229ce86b389ff38710b4b5",
-        "https://cfc.scenecinemas.com/showtime-6b22a4876b389ff38710cb84",
-        "https://cfc.scenecinemas.com/showtime-6b22d4816b389ff387115207",
-        "https://cfc.scenecinemas.com/showtime-6b22d4a86b389ff387115259",
-        "https://cfc.scenecinemas.com/showtime-6b22fb276b389ff38711a06d"
-      ]
+      "showtimes": []
     },
     "https://cfc.scenecinemas.com/movie-details/dune-part-three.html": {
       "name": "Dune: Part Three",
-      "showtimes": [
-        "https://cfc.scenecinemas.com/showtime-6ae4ea6b93ab5e6f3c48b4c2",
-        "https://cfc.scenecinemas.com/showtime-6ae4ea6b93ab5e6f3c48b4c3",
-        "https://cfc.scenecinemas.com/showtime-6ae4ea6b93ab5e6f3c48b4c4",
-        "https://cfc.scenecinemas.com/showtime-6ae4ea6b93ab5e6f3c48b4c5",
-        "https://cfc.scenecinemas.com/showtime-6ae4ea6b93ab5e6f3c48b4c6",
-        "https://cfc.scenecinemas.com/showtime-6b22566f6b389ff387102231",
-        "https://cfc.scenecinemas.com/showtime-6b22566f6b389ff387102232",
-        "https://cfc.scenecinemas.com/showtime-6b2257616b389ff387102356",
-        "https://cfc.scenecinemas.com/showtime-6b2257616b389ff387102357",
-        "https://cfc.scenecinemas.com/showtime-6b2257616b389ff387102358",
-        "https://cfc.scenecinemas.com/showtime-6b2257616b389ff387102359",
-        "https://cfc.scenecinemas.com/showtime-6b2257616b389ff38710235a",
-        "https://cfc.scenecinemas.com/showtime-6b2257616b389ff38710235b"
-      ]
+      "showtimes": []
     }
   }
 }
