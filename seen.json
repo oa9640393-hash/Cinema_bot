@@ -9,7 +9,6 @@
         "https://cfc.scenecinemas.com/showtime-6b23ae396b389ff38711fa67",
         "https://cfc.scenecinemas.com/showtime-6b23de9e6b389ff38712444c",
         "https://cfc.scenecinemas.com/showtime-6b23e01d6b389ff3871247ee",
-        "https://cfc.scenecinemas.com/showtime-6b23f2576b389ff3871272e2",
         "https://cfc.scenecinemas.com/showtime-6b243bd36b389ff387130c54",
         "https://cfc.scenecinemas.com/showtime-6b2445496b389ff387131d56"
       ]
@@ -17,8 +16,7 @@
     "https://cfc.scenecinemas.com/movie-details/dune-part-three.html": {
       "name": "Dune: Part Three",
       "showtimes": [
-        "https://cfc.scenecinemas.com/showtime-6ae4ea6b93ab5e6f3c48b4c2",
-        "https://cfc.scenecinemas.com/showtime-6b2257616b389ff387102359"
+        "https://cfc.scenecinemas.com/showtime-6ae4ea6b93ab5e6f3c48b4c2"
       ]
     }
   }
